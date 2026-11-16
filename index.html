@@ -7,8 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="analytics.css?v=2026-08-04i">
-<link rel="stylesheet" href="scheduler.css?v=2026-08-04i">
+<link rel="stylesheet" href="analytics.css?v=2026-10-06a">
+<link rel="stylesheet" href="scheduler.css?v=2026-10-06a">
+<link rel="stylesheet" href="delivery.css?v=2026-10-06a">
 <style>
 :root{
   --bg:#F0F4FF;--surface:#FFFFFF;--s2bg:#F8FAFF;
@@ -887,6 +888,7 @@ textarea.ra-act{font-size:12px;padding:5px 8px;border:1px solid var(--border-2);
     <button class="fa-subtab active" data-sub="flow" onclick="flowSubTab('flow')">📊 Flow Metrics</button>
     <button class="fa-subtab" data-sub="monte" onclick="flowSubTab('monte')">🎲 Monte Carlo Forecasting</button>
     <button class="fa-subtab" data-sub="sprint" onclick="flowSubTab('sprint')">🏃 Sprint Insights</button>
+    <button class="fa-subtab" data-sub="delivery" onclick="flowSubTab('delivery')">🚀 Delivery Metrics</button>
   </div>
 
   <!-- ═══ FLOW METRICS (item-level data) ═══════════════════════════ -->
@@ -1167,6 +1169,11 @@ textarea.ra-act{font-size:12px;padding:5px 8px;border:1px solid var(--border-2);
       <div class="sc-bar"><span class="sc-badge b3">Guide</span><span class="sc-title">Flow Metrics guide</span></div>
       <div class="sc-body" id="fa-guide-body"></div>
     </div>
+  </div>
+
+  <!-- ═══ DELIVERY METRICS (DX + GitHub + Bedrock + JPD) ═══════════ -->
+  <div id="sub-delivery" style="display:none">
+    <div id="dm-root"></div>
   </div>
 
 </div>
@@ -2995,7 +3002,8 @@ function renderBurndownProjection(){
 }
 
 </script>
-<script src="analytics.js?v=2026-08-04i"></script>
-<script src="scheduler.js?v=2026-08-04i"></script>
+<script src="analytics.js?v=2026-10-06a"></script>
+<script src="scheduler.js?v=2026-10-06a"></script>
+<script src="delivery.js?v=2026-10-06b"></script>
 </body>
 </html>

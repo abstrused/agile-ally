@@ -578,6 +578,7 @@ function renderPage4(){
   if(flowSub==='sprint'){ if(typeof renderAnalytics==='function') renderAnalytics(); }
   else if(flowSub==='guide'){ flowRenderGuide(); }
   else if(flowSub==='monte'){ flowRenderMC(); }
+  else if(flowSub==='delivery'){ if(typeof renderDelivery==='function') renderDelivery(); }
   else { renderFlow(); }
 }
 function flowSubTab(which){
@@ -586,6 +587,7 @@ function flowSubTab(which){
   q('#sub-sprint').style.display = which==='sprint' ? 'block' : 'none';
   const g=q('#sub-guide'); if(g) g.style.display = which==='guide' ? 'block' : 'none';
   const m=q('#sub-monte'); if(m) m.style.display = which==='monte' ? 'block' : 'none';
+  const d=q('#sub-delivery'); if(d) d.style.display = which==='delivery' ? 'block' : 'none';
   document.querySelectorAll('.fa-subtab').forEach(b=>b.classList.toggle('active', b.dataset.sub===which));
   renderPage4();
 }
