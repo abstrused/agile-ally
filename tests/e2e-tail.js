@@ -212,6 +212,34 @@ var s40b=flowSprintStats('Sprint 40');
 assert('sprintStats concentration = 60% with assignees', s40b.concentration===60, s40b.concentration);
 it40.forEach(function(i){ delete i.assignee; });
 
+// ── SP vs throughput comparison ──
+function mkSptp(spec){ // spec: [[sprintName, itemsDone], ...]
+  var its=[]; spec.forEach(function(s){ for(var k=0;k<s[1];k++) its.push({id:s[0]+'-'+k,type:'Story',status:'Done',statusCategory:'done',created:'2026-01-01',started:'2026-01-02',completed:'2026-01-10',points:1,sprint:s[0],assignee:''}); });
+  flowSetItems(its);
+}
+function spRows(pts){ return pts.map(function(p,i){ return {name:'S'+(i+1),pts:p,sel:true}; }); }
+mkSptp([['S1',10],['S2',10],['S3',10],['S4',10],['S5',10]]);
+var r1=flowSpVsThroughput(spRows([30,30,30,30,30]));
+assert('sptp counts items per sprint', r1.n===5 && r1.win[0].done===10, r1.n);
+assert('sptp steady both -> either', r1.recommendation==='either', r1.recommendation+' '+r1.reasons.join('|'));
+mkSptp([['S1',9],['S2',10],['S3',10],['S4',11],['S5',10]]);
+var r2=flowSpVsThroughput(spRows([20,50,15,60,25]));
+assert('sptp noisy SP vs steady items -> throughput', r2.recommendation==='throughput', r2.recommendation+' '+r2.reasons.join('|'));
+mkSptp([['S1',5],['S2',12],['S3',4],['S4',14],['S5',6]]);
+var r3=flowSpVsThroughput(spRows([20,48,16,56,24]));
+assert('sptp steady SP/item, moving together, SP not worse -> not throughput-by-weak-corr', r3.corr>0.9, r3.corr);
+assert('sptp SP/item stable -> no drift', Math.abs(r3.drift)<0.25, r3.drift);
+mkSptp([['S1',10],['S2',10],['S3',10],['S4',10],['S5',10]]);
+var r4=flowSpVsThroughput(spRows([20,22,40,44,50]));
+assert('sptp points-per-item drift -> throughput', r4.recommendation==='throughput' && r4.drift>0.25, r4.recommendation+' '+r4.drift);
+var r5=flowSpVsThroughput(spRows([30,30]));
+assert('sptp <4 matched sprints -> insufficient', r5.recommendation==='insufficient', r5.recommendation);
+flowSetItems([]);
+var r6=flowSpVsThroughput(spRows([30,30,30,30]));
+assert('sptp no items -> insufficient, rows kept', r6.recommendation==='insufficient' && r6.rows.length===4, r6.recommendation);
+assert('flowPearson perfect = 1', Math.abs(flowPearson([1,2,3,4],[2,4,6,8])-1)<1e-9, flowPearson([1,2,3,4],[2,4,6,8]));
+assert('flowPearson zero variance = null', flowPearson([1,1,1],[1,2,3])===null, 'x');
+
 // ── V3-6A: sample generator (runs last — replaces items) ──
 flowLoadSample();
 var samp=flowItems();

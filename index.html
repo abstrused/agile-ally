@@ -208,6 +208,18 @@ input::placeholder,textarea::placeholder{color:var(--hint)}select option{backgro
 .bar-nm{font-size:9px;color:var(--muted);text-align:center;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vchart-legend{display:flex;gap:14px;margin-bottom:8px;font-size:11px;color:var(--muted)}
 .vchart-legend span{display:flex;align-items:center;gap:5px}
+.sptp{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:14px;background:var(--s2bg)}
+.sptp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.sptp-t{font-size:13px;font-weight:750;color:var(--text)}
+.sptp-badge{font-size:11px;font-weight:700;padding:2px 10px;border:1px solid;border-radius:10px;background:var(--surface)}
+.sptp-bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin-bottom:6px;overflow-x:auto}
+.sptp-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:44px}
+.sptp-pair{display:flex;align-items:flex-end;gap:3px;height:76px}
+.sptp-bar{width:14px;border-radius:3px 3px 0 0}
+.sptp-lbl{font-size:9px;color:var(--muted);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sptp-tbl{margin:8px 0}
+.sptp-stats{font-size:11px;color:var(--muted);margin-bottom:6px}
+.sptp-why{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--text-2);line-height:1.55}
 .leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
 
 /* ══ STATS ROW ══════════════════════════════════════════════ */
@@ -673,6 +685,7 @@ textarea.ra-act{font-size:12px;padding:5px 8px;border:1px solid var(--border-2);
         <div class="sbox"><div class="sbox-lbl">Avg Committed</div><div class="sbox-val" id="s-committed" style="color:var(--text-2)">-</div><div class="sbox-sub" id="s-committed-sub">pts / sprint</div></div>
         <div class="sbox"><div class="sbox-lbl">Completion Rate</div><div class="sbox-val" id="s-rate" style="color:var(--text)">-</div><div class="sbox-sub" id="s-rate-sub">completed ÷ committed</div></div>
       </div>
+      <div id="sptp-card"></div>
       <hr class="divider">
 
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap">
@@ -1765,7 +1778,31 @@ function calcVelStats(spArr){
   const avgRate=paired.length?paired.reduce((sum,s)=>sum+(s.pts/s.committed),0)/paired.length:0;
   return{avg,last3,trend,trendColor,trendSym,diff,pts,win,avgCommitted,avgRate};
 }
+// Story points vs throughput comparison card (tab 1). Bars are scaled to each series' own max so shapes compare.
+function renderSpVsTp(){
+  const el=q('#sptp-card'); if(!el) return;
+  if(typeof flowSpVsThroughput!=='function'){ el.innerHTML=''; return; }
+  const r=flowSpVsThroughput(at()?.sprints||[]);
+  if(!r.rows.length){ el.innerHTML=''; return; }
+  const rec={sp:['Plan with story points','var(--green)'],throughput:['Plan with throughput','var(--primary)'],either:['Either works','var(--sky)'],insufficient:['Not enough data','var(--muted)']}[r.recommendation];
+  let body='';
+  if(r.recommendation!=='insufficient'){
+    const mx=Math.max(...r.win.map(w=>w.pts)), mt=Math.max(...r.win.map(w=>w.done));
+    body='<div class="sptp-bars">'+r.win.map(w=>'<div class="sptp-col"><div class="sptp-pair">'+
+      '<div class="sptp-bar" style="height:'+Math.max(4,Math.round(w.pts/mx*72))+'px;background:var(--primary)" title="'+esc(w.name)+': '+w.pts+' pts"></div>'+
+      '<div class="sptp-bar" style="height:'+Math.max(4,Math.round(w.done/mt*72))+'px;background:var(--sky)" title="'+esc(w.name)+': '+w.done+' items"></div></div>'+
+      '<div class="sptp-lbl">'+esc(w.name)+'</div></div>').join('')+'</div>'+
+      '<div class="vchart-legend"><span><span class="leg-dot" style="background:var(--primary)"></span>Story points</span><span><span class="leg-dot" style="background:var(--sky)"></span>Items completed (throughput)</span></div>'+
+      '<table class="vtbl sptp-tbl"><thead><tr><th>Sprint</th><th>SP</th><th>Items</th><th>SP / item</th></tr></thead><tbody>'+
+      r.win.map(w=>'<tr><td>'+esc(w.name)+'</td><td>'+w.pts+'</td><td>'+w.done+'</td><td>'+(Math.round(w.perItem*10)/10)+'</td></tr>').join('')+'</tbody></table>'+
+      '<div class="sptp-stats">Variability (CV): points '+Math.round(r.cvSp*100)+'% · throughput '+Math.round(r.cvTp*100)+'%'+(r.corr!=null?' · correlation r = '+r.corr.toFixed(2):'')+' · last '+r.n+' matched sprints</div>';
+  }
+  el.innerHTML='<div class="sptp"><div class="sptp-h"><span class="sptp-t">Story points vs throughput</span>'+
+    '<span class="sptp-badge" style="color:'+rec[1]+';border-color:'+rec[1]+'">'+rec[0]+'</span></div>'+body+
+    '<ul class="sptp-why">'+r.reasons.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+}
 function updateVelStats(){
+  renderSpVsTp();
   const v=calcVelStats(at()?.sprints||[]);
   if(!v.avg){
     ['#s-avg','#s-last3','#s-trend','#s-committed','#s-rate'].forEach(id=>q(id).textContent='-');
