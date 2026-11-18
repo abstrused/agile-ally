@@ -208,18 +208,37 @@ input::placeholder,textarea::placeholder{color:var(--hint)}select option{backgro
 .bar-nm{font-size:9px;color:var(--muted);text-align:center;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vchart-legend{display:flex;gap:14px;margin-bottom:8px;font-size:11px;color:var(--muted)}
 .vchart-legend span{display:flex;align-items:center;gap:5px}
-.sptp{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-top:14px;background:var(--s2bg)}
-.sptp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.sptp-t{font-size:13px;font-weight:750;color:var(--text)}
-.sptp-badge{font-size:11px;font-weight:700;padding:2px 10px;border:1px solid;border-radius:10px;background:var(--surface)}
-.sptp-bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin-bottom:6px;overflow-x:auto}
-.sptp-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:44px}
-.sptp-pair{display:flex;align-items:flex-end;gap:3px;height:76px}
-.sptp-bar{width:14px;border-radius:3px 3px 0 0}
-.sptp-lbl{font-size:9px;color:var(--muted);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.sptp-tbl{margin:8px 0}
-.sptp-stats{font-size:11px;color:var(--muted);margin-bottom:6px}
-.sptp-why{margin:6px 0 0 18px;padding:0;font-size:12px;color:var(--text-2);line-height:1.55}
+.cmp{border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin-top:16px;background:var(--s2bg)}
+.cmp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cmp-t{font-size:13px;font-weight:750;color:var(--text)}.cmp-n{font-weight:500;color:var(--muted);font-size:11px}
+.cmp-badge{font-size:11px;font-weight:700;padding:3px 12px;border:1px solid;border-radius:12px;background:var(--surface)}
+.cmp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.cmp-grid{grid-template-columns:1fr}}
+.cmp-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.cmp-card.rec{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.cmp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:20px}
+.cmp-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.cmp-tag{font-size:10px;font-weight:700;color:var(--primary);background:var(--primary-bg);border:1px solid var(--primary-bd);border-radius:10px;padding:1px 8px}
+.cmp-big{font-family:var(--mono);font-size:28px;font-weight:500;margin:4px 0 8px}
+.cmp-unit{font-family:var(--sans);font-size:11px;font-weight:500;color:var(--muted);margin-left:4px}
+.cmp-row{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--text-2);padding:6px 0;border-top:1px solid var(--border)}
+.cmp-row b{font-weight:650}
+.cmp-match{font-size:11px;line-height:1.5;border-radius:8px;padding:6px 10px;margin-bottom:12px;border:1px solid var(--border);color:var(--text-2);background:var(--surface)}
+.cmp-match.warn{border-color:var(--amber-bd);background:var(--amber-bg)}
+.cmp-match.ok{border-color:var(--green-bd);background:var(--green-bg)}
+.cmp-fc{margin-top:8px;padding-top:10px;border-top:1px dashed var(--border-2)}
+.cmp-fc-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.cmp-fc-v{font-family:var(--mono);font-size:20px;font-weight:500;margin:2px 0}
+.cmp-fc-r{font-size:11px;color:var(--muted)}
+.cmp-why{margin:12px 0 0 18px;padding:0;font-size:12px;color:var(--text-2);line-height:1.55}
+.cmp-det{margin-top:12px;border-top:1px dashed var(--border);padding-top:8px}
+.cmp-det>summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--text-2);padding:4px 0}
+.cmp-bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin:10px 0 6px;overflow-x:auto}
+.cmp-col{display:flex;flex-direction:column;align-items:center;gap:3px;flex:1;min-width:44px}
+.cmp-pair{display:flex;align-items:flex-end;gap:3px;height:76px}
+.cmp-bar{width:14px;border-radius:3px 3px 0 0}
+.cmp-sl{font-size:9px;color:var(--muted);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-tbl{margin:8px 0}
 .leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
 
 /* ══ STATS ROW ══════════════════════════════════════════════ */
@@ -287,6 +306,15 @@ input::placeholder,textarea::placeholder{color:var(--hint)}select option{backgro
 .risk-g{background:var(--green-bg);color:var(--green);border:1px solid var(--green-bd)}
 .risk-a{background:var(--amber-bg);color:var(--amber);border:1px solid var(--amber-bd)}
 .risk-r{background:var(--red-bg);color:var(--red);border:1px solid var(--red-bd)}
+.rm-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:640px){.rm-grid{grid-template-columns:1fr}}
+.rm-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.rm-card.rec{border-color:var(--primary);box-shadow:0 0 0 1px var(--primary)}
+.rm-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:20px}
+.rm-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.rm-v{font-family:var(--mono);font-size:22px;font-weight:500;color:var(--text);margin:2px 0}
+.rm-n{font-size:11px;color:var(--muted);line-height:1.4}
+.rm-why{font-size:11px;color:var(--text-2);margin-top:8px;line-height:1.5}
 .rec-rat{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.7}
 .bk-tbl{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
 .bk-tbl td{padding:6px 8px;border-bottom:1px solid rgba(180,210,190,.5);color:var(--text-2)}
@@ -704,6 +732,7 @@ textarea.ra-act{font-size:12px;padding:5px 8px;border:1px solid var(--border-2);
             <th>Sprint Name</th>
             <th title="Story points committed at sprint start">Committed SP</th>
             <th title="Story points actually completed">Completed SP</th>
+            <th title="Optional: number of items completed. Leave blank to use Jira / imported flow data. Powers the points vs throughput comparison.">Items done</th>
             <th>Notes</th>
             <th style="width:34px"></th>
           </tr></thead>
@@ -878,6 +907,7 @@ textarea.ra-act{font-size:12px;padding:5px 8px;border:1px solid var(--border-2);
         <div class="rec-range" id="rec-range">- SP</div>
         <span class="risk-badge risk-a" id="risk-badge">⚠ AMBER</span>
         <div class="rec-rat" id="rec-rat">Add capacity and velocity to generate a recommendation.</div>
+        <div id="rec-modes"></div>
         <div id="rec-mc"></div>
         <table class="bk-tbl"><tbody id="bk-tbody"></tbody></table>
       </div>
@@ -1729,6 +1759,7 @@ function renderVelTable(){
       <td><input type="text" class="vn" value="${esc(s.name)}" placeholder="Sprint name"></td>
       <td><input type="number" class="vc" value="${s.committed||''}" min="0" placeholder="-" style="width:80px"></td>
       <td><input type="number" class="vp" value="${s.pts||''}" min="0" placeholder="-" style="width:80px"></td>
+      <td><input type="number" class="vi" value="${s.items||''}" min="0" placeholder="auto" style="width:80px" title="${s.itemsAuto?'Filled from Jira. Edit to override.':'Items completed in this sprint'}"></td>
       <td><input type="text" class="vo" value="${esc(s.notes||'')}" placeholder="Optional notes"></td>
       <td><button class="ico-btn vdel" title="Delete">🗑</button></td>
     </tr>`).join('');
@@ -1747,6 +1778,7 @@ function onVelIn(e){
   if(e.target.classList.contains('vn'))sp[i].name=e.target.value;
   if(e.target.classList.contains('vc'))sp[i].committed=+e.target.value;
   if(e.target.classList.contains('vp'))sp[i].pts=+e.target.value;
+  if(e.target.classList.contains('vi')){sp[i].items=+e.target.value;sp[i].itemsAuto=false;}   // a typed value is a manual entry
   if(e.target.classList.contains('vo'))sp[i].notes=e.target.value;
   updateVelStats();dSave();   // stats + chart update live; NOT renderVelTable() so the input keeps focus
 }
@@ -1778,28 +1810,54 @@ function calcVelStats(spArr){
   const avgRate=paired.length?paired.reduce((sum,s)=>sum+(s.pts/s.committed),0)/paired.length:0;
   return{avg,last3,trend,trendColor,trendSym,diff,pts,win,avgCommitted,avgRate};
 }
-// Story points vs throughput comparison card (tab 1). Bars are scaled to each series' own max so shapes compare.
+// Story points vs throughput: side-by-side comparison on tab 1 (like-for-like on sprints that have item data).
 function renderSpVsTp(){
   const el=q('#sptp-card'); if(!el) return;
+  if(typeof updateRec==='function' && !renderSpVsTp._busy){ renderSpVsTp._busy=true; try{ updateRec(); }finally{ renderSpVsTp._busy=false; } }
   if(typeof flowSpVsThroughput!=='function'){ el.innerHTML=''; return; }
   const r=flowSpVsThroughput(at()?.sprints||[]);
+  const m=r.rows.filter(x=>x.done);
   if(!r.rows.length){ el.innerHTML=''; return; }
-  const rec={sp:['Plan with story points','var(--green)'],throughput:['Plan with throughput','var(--primary)'],either:['Either works','var(--sky)'],insufficient:['Not enough data','var(--muted)']}[r.recommendation];
-  let body='';
-  if(r.recommendation!=='insufficient'){
+  const rec=r.recommendation;
+  const badge={sp:['Plan with story points','var(--green)'],throughput:['Plan with throughput','var(--primary)'],either:['Either works','var(--sky)'],insufficient:['Not enough data','var(--muted)']}[rec];
+  const srcN=r.rows.filter(x=>x.src==='manual').length;
+  const strip='<div class="cmp-match '+(r.unmatched.length?'warn':'ok')+'">'+(r.unmatched.length
+    ? 'Matched '+r.matched+' of '+r.total+' sprints. No item data for: <b>'+r.unmatched.map(esc).join(', ')+'</b>. Load them from Jira or type "Items done" in the table below.'
+    : 'All '+r.total+' sprints matched'+(srcN?' ('+srcN+' entered manually)':'')+'.')+'</div>';
+  const why='<ul class="cmp-why">'+r.reasons.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
+  if(!m.length){ el.innerHTML='<div class="cmp"><div class="cmp-h"><span class="cmp-t">Story points vs throughput</span><span class="cmp-badge" style="color:'+badge[1]+';border-color:'+badge[1]+'">'+badge[0]+'</span></div>'+strip+why+'</div>'; return; }
+  const rnd=v=>Math.round(v*10)/10, avg=a=>a.reduce((x,y)=>x+y,0)/a.length;
+  const side=(label,unit,vals,isRec,color,fc)=>{
+    const a=avg(vals), l3=avg(vals.slice(-3)), diff=a?(l3-a)/a:0;
+    const tr=diff>0.1?['↑ Improving','var(--green)']:diff<-0.1?['↓ Declining','var(--red)']:['→ Stable','var(--amber)'];
+    const sd=Math.sqrt(avg(vals.map(v=>(v-a)*(v-a)))), cv=a?sd/a:0;
+    const cons=cv<0.15?['Steady','var(--green)']:cv<0.3?['Moderate','var(--amber)']:['Volatile','var(--red)'];
+    const row=(k,v,c)=>'<div class="cmp-row"><span>'+k+'</span><b'+(c?' style="color:'+c+'"':'')+'>'+v+'</b></div>';
+    return '<div class="cmp-card'+(isRec?' rec':'')+'">'+
+      '<div class="cmp-top"><span class="cmp-lbl">'+label+'</span>'+(isRec?'<span class="cmp-tag">✓ Recommended</span>':'')+'</div>'+
+      '<div class="cmp-big" style="color:'+color+'">'+rnd(a)+'<span class="cmp-unit">'+unit+'</span></div>'+
+      row('Last 3 sprints',rnd(l3)+' <span class="cmp-unit">'+unit+'</span>',l3>=a?'var(--green)':'var(--amber)')+
+      row('Trend',tr[0],tr[1])+
+      row('Consistency',Math.round(cv*100)+'% CV · '+cons[0],cons[1])+
+      (fc?'<div class="cmp-fc"><div class="cmp-fc-l">Next sprint forecast</div><div class="cmp-fc-v" style="color:'+color+'">~'+Math.round(fc.mid)+'<span class="cmp-unit">'+unit.replace(' / sprint','')+'</span></div><div class="cmp-fc-r">typical range '+Math.round(fc.lo)+'–'+Math.round(fc.hi)+' · last '+fc.n+' sprints</div></div>':'')+
+    '</div>';
+  };
+  const chart=(function(){
+    if(r.win.length<2) return '';
     const mx=Math.max(...r.win.map(w=>w.pts)), mt=Math.max(...r.win.map(w=>w.done));
-    body='<div class="sptp-bars">'+r.win.map(w=>'<div class="sptp-col"><div class="sptp-pair">'+
-      '<div class="sptp-bar" style="height:'+Math.max(4,Math.round(w.pts/mx*72))+'px;background:var(--primary)" title="'+esc(w.name)+': '+w.pts+' pts"></div>'+
-      '<div class="sptp-bar" style="height:'+Math.max(4,Math.round(w.done/mt*72))+'px;background:var(--sky)" title="'+esc(w.name)+': '+w.done+' items"></div></div>'+
-      '<div class="sptp-lbl">'+esc(w.name)+'</div></div>').join('')+'</div>'+
-      '<div class="vchart-legend"><span><span class="leg-dot" style="background:var(--primary)"></span>Story points</span><span><span class="leg-dot" style="background:var(--sky)"></span>Items completed (throughput)</span></div>'+
-      '<table class="vtbl sptp-tbl"><thead><tr><th>Sprint</th><th>SP</th><th>Items</th><th>SP / item</th></tr></thead><tbody>'+
-      r.win.map(w=>'<tr><td>'+esc(w.name)+'</td><td>'+w.pts+'</td><td>'+w.done+'</td><td>'+(Math.round(w.perItem*10)/10)+'</td></tr>').join('')+'</tbody></table>'+
-      '<div class="sptp-stats">Variability (CV): points '+Math.round(r.cvSp*100)+'% · throughput '+Math.round(r.cvTp*100)+'%'+(r.corr!=null?' · correlation r = '+r.corr.toFixed(2):'')+' · last '+r.n+' matched sprints</div>';
-  }
-  el.innerHTML='<div class="sptp"><div class="sptp-h"><span class="sptp-t">Story points vs throughput</span>'+
-    '<span class="sptp-badge" style="color:'+rec[1]+';border-color:'+rec[1]+'">'+rec[0]+'</span></div>'+body+
-    '<ul class="sptp-why">'+r.reasons.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+    return '<div class="cmp-bars">'+r.win.map(w=>'<div class="cmp-col"><div class="cmp-pair">'+
+      '<div class="cmp-bar" style="height:'+Math.max(4,Math.round(w.pts/mx*72))+'px;background:var(--primary)" title="'+esc(w.name)+': '+w.pts+' pts"></div>'+
+      '<div class="cmp-bar" style="height:'+Math.max(4,Math.round(w.done/mt*72))+'px;background:var(--sky)" title="'+esc(w.name)+': '+w.done+' items"></div></div>'+
+      '<div class="cmp-sl">'+esc(w.name)+'</div></div>').join('')+'</div>'+
+      '<div class="vchart-legend"><span><span class="leg-dot" style="background:var(--primary)"></span>Story points</span><span><span class="leg-dot" style="background:var(--sky)"></span>Items completed</span><span style="margin-left:auto">each series scaled to its own max</span></div>';
+  })();
+  const table='<table class="vtbl cmp-tbl"><thead><tr><th>Sprint</th><th>Story points</th><th>Items</th><th>Pts / item</th></tr></thead><tbody>'+
+    m.map(w=>'<tr><td>'+esc(w.name)+'</td><td>'+w.pts+'</td><td>'+w.done+'</td><td>'+rnd(w.perItem)+'</td></tr>').join('')+'</tbody></table>';
+  el.innerHTML='<div class="cmp"><div class="cmp-h"><span class="cmp-t">Story points vs throughput <span class="cmp-n">· '+m.length+' sprint'+(m.length>1?'s':'')+' with item data</span></span>'+
+    '<span class="cmp-badge" style="color:'+badge[1]+';border-color:'+badge[1]+'">'+badge[0]+'</span></div>'+
+    strip+'<div class="cmp-grid">'+side('Story points','pts / sprint',m.map(x=>x.pts),rec==='sp','var(--primary)',r.forecast&&r.forecast.sp)+side('Throughput','items / sprint',m.map(x=>x.done),rec==='throughput','var(--sky)',r.forecast&&r.forecast.tp)+'</div>'+
+    why+
+    '<details class="cmp-det"><summary>Sprint-by-sprint</summary>'+chart+table+'</details></div>';
 }
 function updateVelStats(){
   renderSpVsTp();
@@ -1939,9 +1997,9 @@ async function loadJiraSelected(){
     const ids=sorted.map(s=>s.id);
     const tix=await jiraConnSearch('sprint in ('+ids.join(',')+') AND issuetype not in subTaskIssueTypes()');
     // group by each ticket's own sprint (attributes a carried ticket to the sprint it ended in; no double-count)
-    const agg={}; sorted.forEach(s=>agg[s.name]={committed:0,completed:0});
-    tix.forEach(t=>{ const g=agg[t.sprint]; if(!g) return; const p=(t.story_points!=null?(+t.story_points||0):0); g.committed+=p; if(t.done) g.completed+=p; });
-    const rows=sorted.map(s=>({name:s.name, committed:Math.round(agg[s.name].committed), pts:Math.round(agg[s.name].completed), notes:'', sel:true}));
+    const agg={}; sorted.forEach(s=>agg[s.name]={committed:0,completed:0,items:0});
+    tix.forEach(t=>{ const g=agg[t.sprint]; if(!g) return; const p=(t.story_points!=null?(+t.story_points||0):0); g.committed+=p; if(t.done){ g.completed+=p; g.items++; } });
+    const rows=sorted.map(s=>({name:s.name, committed:Math.round(agg[s.name].committed), pts:Math.round(agg[s.name].completed), items:agg[s.name].items, itemsAuto:true, notes:'', sel:true}));
     at().sprints=rows;
     renderVelTable();updateVelStats();dSave();
     velCacheSave(rows, (at()&&at().boardId)||'');   // write-through to the shared cache
@@ -1969,7 +2027,7 @@ async function restoreVelFromCache(){
   try{
     const p=await pGet(velCacheKey());
     if(p && Array.isArray(p.rows) && p.rows.length){
-      at().sprints=p.rows.map(r=>({name:r.name,committed:r.committed,pts:r.pts,notes:r.notes||'',sel:r.sel!==false}));
+      at().sprints=p.rows.map(r=>({name:r.name,committed:r.committed,pts:r.pts,items:r.items||0,itemsAuto:!!r.itemsAuto,notes:r.notes||'',sel:r.sel!==false}));
       renderVelTable();updateVelStats();dSave();
       if(typeof flowRenderMC==='function') flowRenderMC();   // refresh Monte Carlo forecast from the restored sprint data
       velRenderSyncNote(p.savedAt);
@@ -2217,8 +2275,32 @@ function updateRec(){
   }).sort((a,b)=>b.sp-a.sp);
   const sumSP=mbrs.reduce((s,m)=>s+m.sp,0);
   q('#sum-tbody').innerHTML=mbrs.map(m=>`<tr><td>${esc(m.name||'-')}</td><td style="color:var(--muted)">${esc(m.role)}</td><td class="num">${m.avail}</td><td class="num hi">${m.sp.toFixed(1)}</td><td class="num">${sumSP>0?Math.round(m.sp/sumSP*100):0}%</td></tr>`).join('');
+  renderRecModes(lower,upper,vel>0?Math.min(1,net/vel):1,vel);
   updateBar({risk,rCls,lower,upper,eff,vel});
   if(typeof flowUpdateRecForecast==='function')flowUpdateRecForecast();
+}
+
+// Commitment shown in both planning modes: story points (capacity-capped velocity range) and throughput (item count).
+function renderRecModes(lower,upper,scale,vel){
+  const el=q('#rec-modes'); if(!el) return;
+  const t=at();
+  if(!t||!(t.sprints||[]).length||typeof flowThroughputCommit!=='function'){ el.innerHTML=''; return; }
+  const tc=flowThroughputCommit(t.sprints,scale);
+  const mode=tc.mode;
+  const mk=(key,label,val,unit,note)=>'<div class="rm-card'+(mode===key?' rec':'')+'"><div class="rm-top"><span class="rm-l">'+label+'</span>'+(mode===key?'<span class="cmp-tag">✓ Recommended mode</span>':'')+'</div>'+
+    '<div class="rm-v">'+val+'<span class="cmp-unit">'+unit+'</span></div><div class="rm-n">'+note+'</div></div>';
+  const spVal=lower>0?lower+' - '+upper:'-';
+  const spNote=lower>0?'capacity-capped velocity range':'enter velocity to calculate';
+  let tpVal='-', tpNote;
+  if(tc.ok){
+    tpVal=(tc.lo===tc.hi?tc.lo:tc.lo+' - '+tc.hi);
+    tpNote='from the last '+tc.n+' sprints'+(tc.scale<1?', scaled to '+Math.round(tc.scale*100)+'% for capacity':'');
+  }else{
+    tpNote=tc.matched?'needs item data for at least 4 sprints ('+tc.matched+' of '+tc.total+' have it)':'add item data (Jira import or "Items done" on tab 1)';
+  }
+  const lead=tc.ok&&mode!=='either'&&mode!=='insufficient'
+    ? '<div class="rm-why">'+esc(tc.reasons[0]||'')+'</div>' : (tc.ok&&mode==='either'?'<div class="rm-why">'+esc(tc.reasons[0]||'')+'</div>':'');
+  el.innerHTML='<div class="rm-grid">'+mk('sp','Story points',spVal,'SP',spNote)+mk('throughput','Throughput',tpVal,tc.ok?'items':'',tpNote)+'</div>'+lead;
 }
 
 // ── STICKY BAR ─────────────────────────────────────────────────

@@ -240,6 +240,38 @@ assert('sptp no items -> insufficient, rows kept', r6.recommendation==='insuffic
 assert('flowPearson perfect = 1', Math.abs(flowPearson([1,2,3,4],[2,4,6,8])-1)<1e-9, flowPearson([1,2,3,4],[2,4,6,8]));
 assert('flowPearson zero variance = null', flowPearson([1,1,1],[1,2,3])===null, 'x');
 
+// ── matching visibility + manual items + forecast ──
+mkSptp([['S1',10],['S2',10]]);
+var rm=flowSpVsThroughput([{name:'S1',pts:20,sel:true},{name:'S2',pts:22,sel:true},{name:'S3',pts:25,sel:true},{name:'S4',pts:30,items:12,sel:true},{name:'S5',pts:28,items:11,sel:true}]);
+assert('match: unmatched sprint names listed', rm.unmatched.join(',')==='S3', rm.unmatched.join(','));
+assert('match: matched/total counts', rm.matched===4 && rm.total===5, rm.matched+'/'+rm.total);
+assert('manual items fill gaps and flag src', rm.rows[3].src==='manual' && rm.rows[3].done===12 && rm.rows[0].src==='flow', JSON.stringify(rm.rows[3]));
+var ro=flowSpVsThroughput([{name:'S1',pts:20,items:7,sel:true}]);
+assert('manual items override flow count', ro.rows[0].done===7, ro.rows[0].done);
+flowSetItems([]);
+var rf=flowSpVsThroughput([10,20,30,40,50,60].map(function(p,i){return {name:'F'+i,pts:p,items:i+1,sel:true};}));
+assert('forecast present with >=4 sprints', rf.forecast && rf.forecast.sp.n===6, JSON.stringify(rf.forecast));
+assert('forecast sp median/range ordered', rf.forecast.sp.lo<=rf.forecast.sp.mid && rf.forecast.sp.mid<=rf.forecast.sp.hi, JSON.stringify(rf.forecast.sp));
+assert('forecast tp values from items', rf.forecast.tp.lo===2 && rf.forecast.tp.hi===5, JSON.stringify(rf.forecast.tp));
+var rg=flowSpVsThroughput([{name:'G1',pts:10,items:2,sel:true},{name:'G2',pts:10,items:2,sel:true}]);
+assert('no forecast when insufficient', rg.forecast===null, rg.forecast);
+
+// ── throughput commitment ──
+flowSetItems([]);
+var tsp=[10,20,30,40,50,60].map(function(p,i){return {name:'C'+i,pts:p,items:i+4,sel:true};}); // items 4..9
+var tc=flowThroughputCommit(tsp,1);
+assert('commit: ok with 6 sprints', tc.ok && tc.n===6, JSON.stringify(tc));
+assert('commit: lo<=hi and within history', tc.lo>=4 && tc.hi<=9 && tc.lo<=tc.hi, tc.lo+'-'+tc.hi);
+var tc2=flowThroughputCommit(tsp,0.5);
+assert('commit: capacity scale shrinks range', tc2.hi<tc.hi && tc2.scale===0.5, tc2.lo+'-'+tc2.hi);
+assert('commit: scale capped at 1', flowThroughputCommit(tsp,3).scale===1, flowThroughputCommit(tsp,3).scale);
+var tc3=flowThroughputCommit([{name:'a',pts:5,items:2,sel:true}],1);
+assert('commit: not ok without enough data, reports match counts', !tc3.ok && tc3.matched===1 && tc3.total===1, JSON.stringify(tc3));
+
+// ── Jira-filled items ──
+var rj=flowSpVsThroughput([{name:'J1',pts:20,items:8,itemsAuto:true,sel:true}]);
+assert('items from Jira are labelled jira, not manual', rj.rows[0].src==='jira' && rj.rows[0].done===8, JSON.stringify(rj.rows[0]));
+
 // ── V3-6A: sample generator (runs last — replaces items) ──
 flowLoadSample();
 var samp=flowItems();

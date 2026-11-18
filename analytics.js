@@ -1016,32 +1016,30 @@ function flowStats(a){
   const sd=Math.sqrt(v);
   return {mean, sd, cov: mean?sd/mean:0};
 }
-// Pearson correlation of two equal-length arrays; null when undefined (too short or zero variance).
-function flowPearson(a,b){
-  const n=Math.min(a.length,b.length); if(n<3) return null;
-  const ma=a.reduce((s,x)=>s+x,0)/n, mb=b.reduce((s,x)=>s+x,0)/n;
-  let num=0,da=0,db=0;
-  for(let i=0;i<n;i++){ const x=a[i]-ma, y=b[i]-mb; num+=x*y; da+=x*x; db+=y*y; }
-  return (da&&db) ? num/Math.sqrt(da*db) : null;
-}
 // Story points vs throughput per sprint (tab 1 comparison). `sprints` = team sprint rows {name, pts, sel}.
 // Throughput = completed flow items whose sprint name matches the row. Needs >= minSprints matched sprints.
 const SPTP = { minSprints:4, window:6, cvEdge:0.15, corrMin:0.5, driftMax:0.25 };
 function flowSpVsThroughput(sprints){
   const counts={};
   flowAllItems().forEach(i=>{ if(i.completed && i.sprint) counts[i.sprint]=(counts[i.sprint]||0)+1; });
+  // Items done per sprint: a manually entered count (sprint row `items`) wins over imported flow data.
   const rows=(sprints||[]).filter(s=>s.sel!==false && +s.pts>0).map(s=>{
-    const done=counts[s.name]||0;
-    return { name:s.name, pts:+s.pts, done:done||null, perItem:done?(+s.pts)/done:null };
+    const man=+s.items>0 ? +s.items : 0, auto=counts[s.name]||0, done=man||auto;
+    return { name:s.name, pts:+s.pts, done:done||null, src:man?(s.itemsAuto?'jira':'manual'):(auto?'flow':null), perItem:done?(+s.pts)/done:null };
   });
   const win=rows.filter(r=>r.done).slice(-SPTP.window);
-  const out={rows, win, n:win.length, recommendation:'insufficient', reasons:[], cvSp:null, cvTp:null, corr:null, drift:null};
+  const unmatched=rows.filter(r=>!r.done).map(r=>r.name);
+  const out={rows, win, n:win.length, unmatched, matched:rows.length-unmatched.length, total:rows.length,
+    recommendation:'insufficient', reasons:[], cvSp:null, cvTp:null, corr:null, drift:null, forecast:null};
   if(win.length<SPTP.minSprints){
     out.reasons.push(win.length
-      ? 'Only '+win.length+' sprint'+(win.length>1?'s':'')+' have matching item data; at least '+SPTP.minSprints+' are needed.'
-      : 'No sprint names match imported item data. Load sprints from Jira (or import flow data) to compare.');
+      ? 'Only '+win.length+' sprint'+(win.length>1?'s':'')+' have item data; at least '+SPTP.minSprints+' are needed.'
+      : 'No sprint has item data. Load sprints from Jira, import flow data, or enter "Items done" in the table below.');
     return out;
   }
+  // Next-sprint forecast per mode: median with a typical range (15th-85th percentile of the window).
+  const fc=vals=>{ const a=vals.slice().sort((x,y)=>x-y); return {lo:flowPct(a,15), mid:flowPct(a,50), hi:flowPct(a,85), n:a.length}; };
+  out.forecast={ sp:fc(win.map(r=>r.pts)), tp:fc(win.map(r=>r.done)) };
   const sp=win.map(r=>r.pts), tp=win.map(r=>r.done), pi=win.map(r=>r.perItem);
   out.cvSp=flowStats(sp).cov; out.cvTp=flowStats(tp).cov; out.corr=flowPearson(sp,tp);
   const h=Math.floor(pi.length/2), avg=a=>a.reduce((s,x)=>s+x,0)/a.length;
@@ -1060,6 +1058,17 @@ function flowSpVsThroughput(sprints){
     else { out.recommendation='either'; out.reasons.push('Points and throughput agree and are about equally steady ('+pct(out.cvSp)+' vs '+pct(out.cvTp)+'). Either works; throughput is cheaper to maintain.'); }
   }
   return out;
+}
+// Throughput-based commitment for the next sprint, the item-count analogue of the story-point range.
+// Range = 15th percentile (safe) to median of recent sprints, scaled by `scale` (net capacity / velocity, capped at 1)
+// so PTO, reserved time and carryover shrink the item count the same way they shrink the point range.
+function flowThroughputCommit(sprints, scale){
+  const r=flowSpVsThroughput(sprints);
+  const sc=Math.max(0, Math.min(1, scale==null?1:scale));
+  if(!r.forecast) return {ok:false, mode:r.recommendation, reasons:r.reasons, matched:r.matched, total:r.total};
+  const t=r.forecast.tp;
+  const lo=Math.max(0, Math.round(t.lo*sc)), hi=Math.max(lo, Math.round(t.mid*sc));
+  return {ok:true, lo, hi, scale:sc, n:t.n, mode:r.recommendation, reasons:r.reasons, matched:r.matched, total:r.total};
 }
 function flowPct(sorted, p){
   if(!sorted.length) return 0;
